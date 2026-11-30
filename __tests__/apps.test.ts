@@ -66,7 +66,8 @@ describe('shortcut store', () => {
 
 describe('appLabel fallbacks', () => {
   it('skips common package prefixes', () => {
-    expect(appLabel('org.xbmc.kodi')).toBe('Xbmc');
+    expect(appLabel('org.videolan.vlc')).toBe('Videolan');
+    expect(appLabel('org.xbmc.kodi')).toBe('Kodi');
     expect(appLabel('io.example.player')).toBe('Example');
   });
 });

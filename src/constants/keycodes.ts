@@ -27,6 +27,8 @@ export const KeyCode = {
   TV_INPUT: 178,
   SETTINGS: 176,
   ASSIST: 219,
+  /** Opens the TV's full app list */
+  ALL_APPS: 284,
 } as const;
 
 export type KeyName = keyof typeof KeyCode;

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppRow } from '../components/AppRow';
+import { AppsSheet } from '../components/AppsSheet';
 import { Button } from '../components/Button';
 import { DPad } from '../components/DPad';
 import { KeyButton } from '../components/KeyButton';
@@ -59,6 +60,7 @@ export function RemoteScreen({ route, navigation }: ScreenProps<'Remote'>) {
   const imeRequest = useConnection(s => s.imeRequest);
   const [keyboard, setKeyboard] = useState<{ open: boolean; text: string }>({ open: false, text: '' });
   const [actionError, setActionError] = useState<string>();
+  const [appsOpen, setAppsOpen] = useState(false);
   const retryAt = useConnection(s => s.retryAt);
   const [control, setControl] = useState<ControlMode>(() => useSettings.getState().defaultControl);
   const [touching, setTouching] = useState(false);
@@ -152,6 +154,18 @@ export function RemoteScreen({ route, navigation }: ScreenProps<'Remote'>) {
           ]}>
           <Text style={styles.roundText}>⌨</Text>
         </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Apps"
+          disabled={!connected}
+          onPress={() => setAppsOpen(true)}
+          style={({ pressed }) => [
+            styles.roundButton,
+            pressed && { backgroundColor: colors.cardPressed },
+            !connected && { opacity: 0.4 },
+          ]}>
+          <Text style={styles.roundText}>▦</Text>
+        </Pressable>
       </View>
 
       <View style={[styles.row, styles.gap]}>
@@ -169,6 +183,7 @@ export function RemoteScreen({ route, navigation }: ScreenProps<'Remote'>) {
         <KeyButton variant="pill" label="+" accessibilityLabel="Volume up" keyCode={KeyCode.VOLUME_UP} repeatOnHold disabled={!connected} />
       </View>
 
+      <AppsSheet visible={appsOpen} onClose={() => setAppsOpen(false)} currentApp={currentApp} />
       <KeyboardSheet
         visible={keyboard.open}
         initialText={keyboard.text}
