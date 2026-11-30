@@ -14,6 +14,7 @@ goes through the cloud.
 - Media keys, plus volume with a live level from the TV
 - Type on the TV from your phone's keyboard
 - One-tap app shortcuts (YouTube, Netflix, Disney+, Prime Video, Plex, Spotify, or your own)
+- Apps menu with every app in one grid; long press to pin one to the remote
 - Remote buttons in the notification shade and on the lock screen
 - Haptics, dark / light / system theme, automatic reconnect
 
