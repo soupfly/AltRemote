@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useMemo, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import TvRemote from '../native/TvRemote';
@@ -155,7 +155,7 @@ function RenameField({ id, name }: { id: string; name: string }) {
 }
 
 function Field({ label, value, color }: { label: string; value: string; color?: string }) {
-  const { styles, colors } = useStyles();
+  const { styles } = useStyles();
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>

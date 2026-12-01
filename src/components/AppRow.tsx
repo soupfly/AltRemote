@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import TvRemote from '../native/TvRemote';
 import { Shortcut, useShortcuts } from '../store/shortcuts';
 import { makeStyles } from '../theme';

@@ -13,7 +13,7 @@ export function PowerIcon({ color, size = 24 }: { color?: string; size?: number 
         style={[
           styles.ring,
           { width: size, height: size, borderRadius: size / 2, borderWidth: stroke, borderColor: color },
-          { borderTopColor: 'transparent' },
+          styles.gap,
         ]}
       />
       <View
@@ -29,4 +29,5 @@ export function PowerIcon({ color, size = 24 }: { color?: string; size?: number 
 const styles = StyleSheet.create({
   ring: { position: 'absolute', top: 0, left: 0 },
   bar: { position: 'absolute', top: -1 },
+  gap: { borderTopColor: 'transparent' },
 });

@@ -48,7 +48,8 @@ export const useDevices = create<DevicesState>()(
         });
       },
       removeDiscovered(serviceName) {
-        const { [serviceName]: _gone, ...rest } = get().discovered;
+        const rest = { ...get().discovered };
+        delete rest[serviceName];
         set({ discovered: rest });
       },
       clearDiscovered() {

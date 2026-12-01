@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import { HexKeypad } from '../components/HexKeypad';
@@ -168,7 +168,7 @@ export function PairingScreen({ route, navigation }: ScreenProps<'Pairing'>) {
 }
 
 function CodeBoxes({ code }: { code: string }) {
-  const { styles, colors } = useStyles();
+  const { styles } = useStyles();
   return (
     <View
       style={styles.boxes}

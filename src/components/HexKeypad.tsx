@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { makeStyles } from '../theme';
 
 const ROWS = [
@@ -17,7 +17,7 @@ interface Props {
 
 /** 0-9 / A-F keypad for the pairing code, so the phone keyboard isn't needed. */
 export function HexKeypad({ onKey, onDelete, disabled }: Props) {
-  const { styles, colors } = useStyles();
+  const { styles } = useStyles();
   return (
     <View style={styles.pad}>
       {ROWS.map(row => (

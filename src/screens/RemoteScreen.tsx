@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
   useWindowDimensions,
@@ -12,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppRow } from '../components/AppRow';
 import { AppsSheet } from '../components/AppsSheet';
 import { Button } from '../components/Button';
+import { HeaderLink } from '../components/HeaderLink';
 import { DPad } from '../components/DPad';
 import { KeyButton } from '../components/KeyButton';
 import { KeyboardSheet } from '../components/KeyboardSheet';
@@ -84,12 +84,7 @@ export function RemoteScreen({ route, navigation }: ScreenProps<'Remote'>) {
     navigation.setOptions({
       title: tv?.name ?? 'Remote',
       headerRight: () => (
-        <Pressable
-          hitSlop={12}
-          accessibilityRole="button"
-          onPress={() => navigation.navigate('TvDetail', { id })}>
-          <Text style={styles.headerLink}>Details</Text>
-        </Pressable>
+        <HeaderLink label="Details" onPress={() => navigation.navigate('TvDetail', { id })} />
       ),
     });
   }, [navigation, tv?.name, id]);
@@ -275,7 +270,6 @@ function RetryCountdown({ at }: { at: number }) {
 const useStyles = makeStyles(colors => ({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { paddingHorizontal: 16, paddingTop: 8 },
-  headerLink: { color: colors.accent, fontSize: 16, fontWeight: '600' },
   banner: {
     flexDirection: 'row',
     alignItems: 'center',

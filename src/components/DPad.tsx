@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { KeyCode } from '../constants/keycodes';
 import { makeStyles } from '../theme';
 import { press } from './sendKey';
@@ -28,14 +28,14 @@ export function DPad({ disabled, size = DEFAULT_SIZE }: Props) {
   };
   const longPressing = useRef(false);
 
-  const arrow = (keyCode: number, label: string, glyph: string, pos: object) => (
+  const arrow = (keyCode: number, label: string, glyph: string, placement: object) => (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       disabled={disabled}
       // onPress (not onPressIn): a touch that turns into a scroll is cancelled and sends nothing.
       onPress={() => press(keyCode)}
-      style={({ pressed }) => [styles.arrow, pos, pressed && styles.arrowPressed]}>
+      style={({ pressed }) => [styles.arrow, placement, pressed && styles.arrowPressed]}>
       <Text style={styles.glyph}>{glyph}</Text>
     </Pressable>
   );
@@ -45,7 +45,7 @@ export function DPad({ disabled, size = DEFAULT_SIZE }: Props) {
       style={[
         styles.ring,
         { width: size, height: size, borderRadius: size / 2 },
-        disabled && { opacity: 0.4 },
+        disabled && styles.disabled,
       ]}>
       {arrow(KeyCode.DPAD_UP, 'Up', '▲', pos.up)}
       {arrow(KeyCode.DPAD_DOWN, 'Down', '▼', pos.down)}
@@ -85,6 +85,7 @@ export function DPad({ disabled, size = DEFAULT_SIZE }: Props) {
 }
 
 const useStyles = makeStyles(colors => ({
+  disabled: { opacity: 0.4 },
   ring: {
     backgroundColor: colors.card,
     alignSelf: 'center',

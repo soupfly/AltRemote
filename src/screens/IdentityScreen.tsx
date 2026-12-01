@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import TvRemote, { IdentityInfo } from '../native/TvRemote';
@@ -109,7 +109,7 @@ export function IdentityScreen() {
 }
 
 function Field({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
-  const { styles, colors } = useStyles();
+  const { styles } = useStyles();
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>

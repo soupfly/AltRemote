@@ -4,13 +4,13 @@ import {
   Pressable,
   RefreshControl,
   SectionList,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AddTvModal } from '../components/AddTvModal';
 import { Button } from '../components/Button';
+import { HeaderLink } from '../components/HeaderLink';
 import { useDiscovery } from '../hooks/useDiscovery';
 import type { ScreenProps } from '../navigation';
 import { useDevices } from '../store/devices';
@@ -41,12 +41,7 @@ export function DeviceListScreen({ navigation }: ScreenProps<'Devices'>) {
   useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: () => (
-        <Pressable
-          onPress={() => navigation.navigate('Settings')}
-          hitSlop={12}
-          accessibilityRole="button">
-          <Text style={styles.headerLink}>Settings</Text>
-        </Pressable>
+        <HeaderLink label="Settings" onPress={() => navigation.navigate('Settings')} />
       ),
     });
   }, [navigation]);
@@ -149,12 +144,12 @@ function DeviceItem({ row, onPress }: { row: DeviceRow; onPress: () => void }) {
 }
 
 function Separator() {
-  const { styles, colors } = useStyles();
+  const { styles } = useStyles();
   return <View style={styles.separator} />;
 }
 
 function EmptyState({ searching }: { searching: boolean }) {
-  const { styles, colors } = useStyles();
+  const { styles } = useStyles();
   return (
     <View style={styles.empty}>
       <Text style={styles.emptyTitle}>{searching ? 'Looking for TVs…' : 'No TVs found'}</Text>
@@ -170,7 +165,6 @@ function EmptyState({ searching }: { searching: boolean }) {
 const useStyles = makeStyles(colors => ({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { paddingHorizontal: 16 },
-  headerLink: { color: colors.accent, fontSize: 16, fontWeight: '600' },
   statusRow: {
     flexDirection: 'row',
     alignItems: 'center',

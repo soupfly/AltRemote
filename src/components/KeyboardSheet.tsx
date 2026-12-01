@@ -3,7 +3,6 @@ import {
   KeyboardAvoidingView,
   Modal,
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   View,

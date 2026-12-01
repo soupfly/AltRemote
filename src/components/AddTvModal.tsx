@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Modal, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Text, TextInput, View } from 'react-native';
 import TvRemote from '../native/TvRemote';
 import { useDevices } from '../store/devices';
 import { isValidIPv4, manualTv } from '../store/deviceUtils';
